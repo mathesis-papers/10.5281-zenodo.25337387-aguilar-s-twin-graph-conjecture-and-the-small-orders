@@ -1,0 +1,152 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:aguilar-2019-twin-graphs:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "ee4601fbbbdee9b9942514460e812a4bc5b6a07b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/SpectralGraph/AguilarTwinGraph.lean#L225"
+      },
+      "lineage": "collected:aguilar-2019-twin-graphs:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "aguilar-2019-twin-graphs",
+      "scope": "in_scope",
+      "statement": "For every $n\\ge7$ there is a connected simple graph on $n$ vertices whose\nLaplacian has $n$ distinct real eigenvalues and whose number of twin pairs is\nexactly $\\lfloor(n-1)/2\\rfloor$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Aguilar's twin-graph conjecture and the small orders",
+      "toolchain": null,
+      "version": 2,
+      "work": "aguilar-2019-twin-graphs"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:aguilar-2019-twin-graphs:2:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "ee4601fbbbdee9b9942514460e812a4bc5b6a07b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/SpectralGraph/AguilarTwinGraph.lean#L225"
+      },
+      "lineage": "collected:aguilar-2019-twin-graphs:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "aguilar-2019-twin-graphs",
+      "scope": "in_scope",
+      "statement": "Under Definition~III.1 of \\cite{aguilar}, connected twin graphs exist at\nevery positive order except two. In particular $w(3),w(4),w(5),w(6)>0$,\ncorrecting the counts reported on p.~5.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Aguilar's twin-graph conjecture and the small orders",
+      "toolchain": null,
+      "version": 2,
+      "work": "aguilar-2019-twin-graphs"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:aguilar-2019-twin-graphs:2:s3",
+      "kind": "paper",
+      "label": "Proposition",
+      "lean_source": {
+        "revision": "ee4601fbbbdee9b9942514460e812a4bc5b6a07b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/SpectralGraph/AguilarTwinGraph.lean#L225"
+      },
+      "lineage": "collected:aguilar-2019-twin-graphs:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "aguilar-2019-twin-graphs",
+      "scope": "in_scope",
+      "statement": "For odd $n$, a connected twin graph is strongly uncontrollable exactly\nwhen some nonzero eigenvector in $W$ vanishes at the singleton vertex.\nFor even $n\\ge4$, it is strongly uncontrollable exactly when there are\neigenvectors in $W$ of positive eigenvalue with equal singleton coordinates\nand with opposite singleton coordinates, respectively. One eigenvector\nwhose two coordinates are zero can satisfy both conditions.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Aguilar's twin-graph conjecture and the small orders",
+      "toolchain": null,
+      "version": 2,
+      "work": "aguilar-2019-twin-graphs"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:aguilar-2019-twin-graphs:2:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "ee4601fbbbdee9b9942514460e812a4bc5b6a07b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/SpectralGraph/AguilarTwinGraph.lean#L225"
+      },
+      "lineage": "collected:aguilar-2019-twin-graphs:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "aguilar-2019-twin-graphs",
+      "scope": "in_scope",
+      "statement": "For a connected simple-spectrum graph on $m\\ge2$ vertices with connected\ncomplement, coning preserves both the existence and the absence of a\ncontrollable binary input. The witnesses of Theorem~\\ref{thm:main} all\nadmit such an input supported on one vertex per twin pair. This number\nof vertices is also the minimum for independent vertex inputs.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Aguilar's twin-graph conjecture and the small orders",
+      "toolchain": null,
+      "version": 2,
+      "work": "aguilar-2019-twin-graphs"
+    }
+  ]
+}

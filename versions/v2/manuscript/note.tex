@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Aguilar's twin-graph conjecture and the small orders},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Simple Laplacian spectra; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Aguilar's twin-graph conjecture and the small orders}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{17 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Aguilar's conjecture on p.~5 of arXiv:1911.06398v1, after
+Definition~III.1, that every $n\ge7$ admits a connected simple graph with
+distinct Laplacian eigenvalues and exactly $\lfloor(n-1)/2\rfloor$ twin pairs.
+At odd orders we
+double a rooted antiregular graph and separate the pair-difference eigenvalues
+from the quotient spectrum. Adding a universal vertex gives the even orders.
+Explicit examples at orders three through six correct the reported zero
+counts. The quotient also gives an exact test for strong uncontrollability
+of twin graphs and shows that our all-order family admits a binary control input.
+\end{abstract}
+
+\section{Aguilar's conjecture}
+Vertices $u\ne v$ are \emph{twins} if $N(u)\setminus\{v\}=N(v)\setminus\{u\}$.
+Aguilar \cite[Section III, Definition III.1 and following paragraph]{aguilar}
+calls an $n$-vertex graph with simple Laplacian spectrum and
+$\lfloor(n-1)/2\rfloor$ twin pairs a twin graph and conjectures that twin
+graphs exist for all $n\ge7$. If $u,v$ are twins, $e_u-e_v$ is an eigenvector
+of $L=D-A$ with eigenvalue $\deg(u)+\mathbf{1}_{uv\in E}$
+\cite[Proposition III.1]{aguilar}. Two overlapping twin pairs would give
+independent eigenvectors with nonzero inner product, so by symmetry they would
+have the same eigenvalue. Thus in a graph with simple spectrum every twin
+pair is disjoint from every other one. In even order $n\ge4$ a perfect
+pairing would give $n/2$ distinct positive even eigenvalues, because the
+degree of each endpoint outside its pair is even. All Laplacian eigenvalues
+are at most $n$, by $L(\overline G)=nI-J-L(G)$ and positive semidefiniteness
+on the sum-zero space. Thus one pair would give the eigenvalue $n$ and
+both endpoints would be universal. The complement would have at least three
+components, making the multiplicity of $n$ at least two. This gives the
+upper bound of \cite[Lemma III.1, p.~4]{aguilar} for $n\ge3$.
+
+Alazemi, An\dj eli\'c, Koledin and Stani\'c study simple Laplacian
+spectra and controllability within the bipartite class of chain graphs
+\cite[Abstract]{chain}. Here the construction spans all the orders in
+Aguilar's conjecture. The singleton coordinates also give a spectral
+test for binary control over all connected twin graphs.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge7$ there is a connected simple graph on $n$ vertices whose
+Laplacian has $n$ distinct real eigenvalues and whose number of twin pairs is
+exactly $\lfloor(n-1)/2\rfloor$.
+\end{theorem}
+
+\section{The rooted base graph}
+Set $H_1$ to be a single vertex $r$. Form $H_{k+1}$ by taking the complement
+of $H_k$ and adding one vertex adjacent to all $k$ old vertices. Retain $r$
+as the root. For $k\ge 2$ each degree from $1$ to $k-1$ occurs once off the
+root, and $\deg_{H_k}(r)=\lfloor k/2\rfloor$. Indeed, each old degree $d$
+becomes $k-d$ and the new degree is $k$. Starting at $H_2$, where both degrees
+are $1$, this proves both assertions by induction. In particular $H_k$ is the
+connected antiregular graph (its degrees repeat just once).
+
+Write $L_k=L(H_k)$. Its spectrum for $k\ge2$ is
+\begin{equation}\label{eq:base}
+  \{0,1,\ldots,k\}\setminus\{\lceil k/2\rceil\},
+\end{equation}
+with all eigenvalues simple, and every nonzero Laplacian eigenvector has
+nonzero $r$-coordinate. To see this, start at $H_2$ with eigenvectors
+$(1,1)$ and $(1,-1)$. On the old sum-zero space the operator of $H_{k+1}$
+is $(k+1)I-L_k$, since the Laplacian of the complement is $kI-J-L_k$,
+where $J$ is the all-ones matrix. Each old nonconstant eigenvector extends
+by zero and its root coordinate stays nonzero. The other two modes are the
+constant vector and $(1,\ldots,1,-k)$, with eigenvalues $0$ and $k+1$.
+Reflecting the positive spectrum of $H_k$ in $\lambda\mapsto k+1-\lambda$
+gives $\{1,\ldots,k\}$ with $k+1-\lceil k/2\rceil=\lceil(k+1)/2\rceil$
+omitted. Together the modes give the claimed simple spectrum and root property.
+
+\section{Odd orders}
+Let $k\ge3$. Replace each vertex $i$ of $H_k$ by a pair $\{i^+,i^-\}$,
+and each base edge by the four edges between its two pairs. Join the two
+vertices within pair $i$ exactly when $i\ne r$ and $\deg_{H_k}(i)\ge\lceil k/2\rceil$.
+Add a vertex $a$ adjacent only to $r^+,r^-$. Call the resulting graph $G_k$.
+It is connected: base paths lift between pairs, either vertex of a pair
+can reach the other via a neighboring pair, and $a$ is attached to the root
+pair. Each pair consists of twins.
+
+Put $d_i=\deg_{H_k}(i)$, $h=\lceil k/2\rceil$, and $B=2L_k$. The $k$
+pair-difference vectors have eigenvalues
+\[
+  2d_i+2\mathbf{1}_{d_i\ge h}\quad(i\ne r),\qquad t=2d_r+1\quad(i=r).
+\]
+The nonroot degrees run from $1$ to $k-1$, so their labels are the distinct
+positive eigenvalues of $B$ by \eqref{eq:base}. The root label is odd.
+In coordinates $(s,y)$ consisting of the value at $a$ and the common value
+in each pair, the complementary pair-constant subspace has operator
+\begin{equation}\label{eq:quotient}
+  Q=\begin{pmatrix}2&-2e_r^{\mathsf T}\\-e_r&B+e_re_r^{\mathsf T}\end{pmatrix}.
+\end{equation}
+The row at $a$ gives $2(s-y_r)$; the pair rows give $By+e_r(y_r-s)$,
+because the internal edges contribute nothing on this subspace.
+The restriction is diagonalizable over $\mathbb R$, as it is a restriction
+of a real symmetric operator. For any eigenvalue $\lambda$ its equations are
+\begin{equation}\label{eq:system}
+  (B-\lambda I)y=e_r(s-y_r),\qquad 2(s-y_r)=\lambda s.
+\end{equation}
+If $s=0$, then $y_r=0$ and $By=\lambda y$, forcing $y=0$ by the root
+property. Hence projection onto $s$ is injective on each eigenspace and
+$Q$ has simple spectrum. If $\lambda$ is a positive eigenvalue of $B$,
+take the inner product of the first equation with an associated eigenvector
+of $B$. Its nonzero root coordinate forces $s=y_r$, and then the second
+equation forces $s=0$. Thus these $k-1$ even labels do not occur in $Q$.
+
+For the odd label $t$, the diagonal entry of $Q-tI$ at $r$ is zero and
+all other diagonal entries are odd. In the determinant expansion the only
+term that can be nonzero modulo $4$ is the transposition of $a$ and $r$.
+Indeed, when $a$ is fixed, a surviving term must move $r$ using at least two
+off-diagonal entries within the base block, both even. When $a$ is moved,
+the only nonzero off-diagonal entries in its row and column force precisely
+the transposition $a\leftrightarrow r$; any additional nontrivial cycle in
+the base block supplies at least two further even entries. The transposition
+term is $-2\prod_{i\ne r}(2d_i-t)$, congruent to $2$ modulo $4$. Hence $t$ is
+not an eigenvalue of $Q$. The two subspaces therefore give $2k+1$ distinct
+eigenvalues. There are exactly $k$ twin pairs by the disjointness observation.
+
+\section{Even orders}
+The complement of $G_k$ is connected: $a$ is adjacent there to every nonroot
+pair, and each root vertex is adjacent there to both vertices of a base
+nonneighbor of $r$. Such a nonneighbor exists because
+$\lfloor k/2\rfloor<k-1$ for $k\ge3$. Put $m=2k+1$ and add a universal
+vertex to $G_k$. This uses the join spectrum underlying
+\cite[Theorems V.1--V.2]{aguilar}, here with a connected complement to
+exclude the collision. On the old sum-zero space the new Laplacian adds $I$,
+so the positive old eigenvalues become $\lambda+1$. The two other
+eigenvalues are $0$ and $m+1$, as is seen on the constant vector and
+$(1,\ldots,1,-m)$. The value $m$ cannot occur in the old sum-zero space:
+the complement Laplacian is $mI-J-L(G_k)$ and has kernel exactly the
+constants. Here we use that the Laplacian quadratic form is the sum of
+$(x_u-x_v)^2$ over edges, so a connected graph has only constants in its
+kernel. Thus the new spectrum is simple.
+
+The cone preserves all $k$ twin pairs. Its new vertex has no twin because a
+twin of a universal vertex would be universal, and connectivity of the old
+complement means no old vertex was universal. Disjointness now bounds the
+number of pairs by $\lfloor(m+1-1)/2\rfloor=k$. This proves
+Theorem~\ref{thm:main} for $n=2k+1$ and $n=2k+2$, starting at $k=3$.
+
+\section{The small orders}
+\begin{corollary}\label{cor:small}
+Under Definition~III.1 of \cite{aguilar}, connected twin graphs exist at
+every positive order except two. In particular $w(3),w(4),w(5),w(6)>0$,
+correcting the counts reported on p.~5.
+\end{corollary}
+\begin{proof}
+The following connected examples have the indicated spectra. Here $X,Y$
+are disjoint two-vertex sets, $a,b$ are individual vertices, and $U{-}V$
+adds all the edges between the indicated sets or vertices.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+Order & Graph & Laplacian spectrum \\
+\midrule
+3 & Path $P_3$ & $0,1,3$ \\
+4 & Triangle with a leaf at one vertex & $0,1,3,4$ \\
+5 & $X{-}Y$, $a{-}X$, and one edge inside $Y$ & $0,2,3,4,5$ \\
+6 & $a{-}X$, $a{-}Y$, and $b{-}Y$ & $0,1,2,3,3\pm\sqrt5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The leaves of $P_3$ and the two triangle vertices away from its attached
+leaf are twin pairs. Their spectra follow from coning two isolated vertices
+and coning an edge with an isolated vertex, respectively. The eigenvalues
+of the original sum-zero space are shifted by one, and the remaining two
+cone eigenvalues are zero and the new order.
+At orders five and six the sets $X,Y$ are twin pairs. At order five the
+pair-difference eigenvalues are $3,4$. The pair-constant matrix in
+coordinates $(a,X,Y)$ is
+$\left(\begin{smallmatrix}2&-2&0\\-1&3&-2\\0&-2&2\end{smallmatrix}\right)$,
+with characteristic polynomial $z(z-2)(z-5)$. At order six the
+pair-difference eigenvalues are $1,2$ and the matrix in coordinates
+$(a,b,X,Y)$ is
+\[
+\begin{pmatrix}4&0&-2&-2\\0&2&0&-2\\-1&0&1&0\\-1&-1&0&2\end{pmatrix},
+\qquad \det(zI-Q)=z(z-3)(z^2-6z+4).
+\]
+Each spectrum is simple. Disjointness of twin pairs excludes any further
+pair in these examples. At order one the singleton graph has simple spectrum
+and no pairs. At order two the only connected graph is $K_2$, whose single
+twin pair exceeds the required zero. Theorem~\ref{thm:main} gives the rest.
+\end{proof}
+
+\section{Binary and independent control inputs}
+For a connected twin graph on $n\ge3$ vertices, let $W$ be the subspace
+of vectors constant on each twin pair. It is the orthogonal complement
+of the span of the pair differences, and both subspaces are $L$-invariant.
+An input is a vector in $\{0,1\}^n$. In the Laplacian eigenbasis the rows
+of the controllability matrix $[b,Lb,\ldots,L^{n-1}b]$ are the rows of a
+Vandermonde matrix multiplied by the respective input projections. Thus
+the input is controllable exactly when it is orthogonal to no Laplacian
+eigenvector. Strong uncontrollability means no such input exists.
+
+\begin{proposition}\label{prop:binary}
+For odd $n$, a connected twin graph is strongly uncontrollable exactly
+when some nonzero eigenvector in $W$ vanishes at the singleton vertex.
+For even $n\ge4$, it is strongly uncontrollable exactly when there are
+eigenvectors in $W$ of positive eigenvalue with equal singleton coordinates
+and with opposite singleton coordinates, respectively. One eigenvector
+whose two coordinates are zero can satisfy both conditions.
+\end{proposition}
+\begin{proof}
+Any candidate input has exactly one $1$ per pair to meet every
+pair-difference mode. The constant eigenvector has nonzero projection
+since there is at least one pair. If a positive-eigenvalue vector in $W$
+has pair values $y_i$ and singleton values $s_j$, orthogonality to the
+constant vector gives $2\sum_i y_i=-\sum_j s_j$. Its inner product with
+a candidate input whose singleton bits are $b_j$ is therefore
+\[
+\tfrac12\sum_j(2b_j-1)s_j.
+\]
+With one singleton both choices are obstructed precisely by a zero
+coordinate in a mode. With two singletons the same-bit choices are
+obstructed by a mode with $s_1=-s_2$, and the different-bit choices by
+a mode with $s_1=s_2$. This gives both equivalences.
+\end{proof}
+
+Aguilar's Theorems IV.1--IV.2 give sufficient conditions through
+almost equitable partitions \cite[pp.~5--6]{aguilar}. Proposition~\ref{prop:binary}
+gives spectral conditions in both directions. It also exhibits a family
+with the opposite behavior to strong uncontrollability at every $n\ge7$.
+In the odd witness of Theorem~\ref{thm:main}, the quotient calculation
+shows that all its modes have nonzero apex coordinate. The input consisting
+of one vertex from each pair and no apex therefore controls it.
+
+\begin{corollary}\label{cor:cone}
+For a connected simple-spectrum graph on $m\ge2$ vertices with connected
+complement, coning preserves both the existence and the absence of a
+controllable binary input. The witnesses of Theorem~\ref{thm:main} all
+admit such an input supported on one vertex per twin pair. This number
+of vertices is also the minimum for independent vertex inputs.
+\end{corollary}
+\begin{proof}
+Extend a controlling input by a zero at the cone vertex. It meets the old
+nonconstant modes and the constant mode, and has positive inner product
+with $(1,\ldots,1,-m)$, because its old entries have positive sum. Conversely,
+a controlling cone input restricts to an input meeting every old
+nonconstant mode, hence the restriction is nonzero and meets the old
+constant mode as well. This extends the cone implication in
+\cite[Theorem V.2, p.~7]{aguilar} to an equivalence for existence of an input.
+The odd witness input just found extends by zero to the even witness.
+Any independent vertex-input set must meet every twin pair, since a
+missed pair contributes a difference mode orthogonal to all inputs
+\cite[Theorem III.1, p.~5]{aguilar}. The span of the one-per-pair independent
+inputs contains the controlling binary input, so those inputs suffice.
+\end{proof}
+
+\paragraph{Proof coverage.}
+The declaration \texttt{aguilar\_twin\_graph\_exists} in the pinned
+\href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/SpectralGraph/AguilarTwinGraph.lean\#L225}{Lean source}
+proves that for every $n\ge7$ there is a connected simple graph on
+$\mathrm{Fin}(n)$ with split real Laplacian characteristic polynomial
+having no repeated roots, a family of $\lfloor(n-1)/2\rfloor$ disjoint twin
+pairs, and no larger disjoint family. Section~1 identifies this maximum
+with the total number of twin pairs. The accompanying pinned declarations
+give the following component results.
+\begin{itemize}
+\item \href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/SpectralGraph/AntiregularLaplacian.lean\#L419}{\texttt{spectrum\_exact} and \texttt{eigenvector\_root\_ne\_zero}}
+give the base spectral set and nonvanishing root coordinate.
+\item \href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/SpectralGraph/TwinGraphQuotient.lean\#L199}{\texttt{lapMatrix\_mulVec\_pairConstantLift}}
+gives the quotient action.
+\item \href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/SpectralGraph/TwinGraphQuotient.lean\#L447}{\texttt{rootPair\_not\_mem\_quotient\_spectrum}}
+excludes the root-pair label.
+\item \href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/SpectralGraph/OddTwinGraphSpectrum.lean\#L283}{\texttt{oddAntiregularGraph\_eigenspaces\_le\_one}}
+bounds all odd-witness eigenspaces by dimension one.
+\item \href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S3/Combinatorics/SpectralGraph/LaplacianCone.lean\#L233}{\texttt{cone\_simple\_lap\_spectrum}}
+preserves simple real Laplacian spectrum under coning when the complement
+is connected.
+\end{itemize}
+The small-order correction and controllability results have written
+proofs. The finite checks certify the displayed small-order examples and
+one witness with a controllable binary input per order from seven through
+twenty-four.
+The adjacency-matrix conjecture and the signless-Laplacian question in
+\cite[p.~7]{aguilar} concern different operators.
+
+\begin{thebibliography}{9}
+\bibitem{aguilar}
+Cesar O. Aguilar, \emph{Strongly uncontrollable network topologies},
+IEEE Transactions on Control of Network Systems \textbf{7} (2020), no.~2,
+878--886. \href{https://doi.org/10.1109/TCNS.2019.2951665}{doi:10.1109/TCNS.2019.2951665};
+\href{https://arxiv.org/abs/1911.06398v1}{arXiv:1911.06398v1}.
+\bibitem{chain}
+Abdullah Alazemi, Milica An\dj eli\'c, Tamara Koledin and Zoran Stani\'c,
+\emph{Chain graphs with simple Laplacian eigenvalues and their Laplacian dynamics},
+Computational and Applied Mathematics \textbf{42} (2023), article 6.
+\href{https://doi.org/10.1007/s40314-022-02141-5}{doi:10.1007/s40314-022-02141-5}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
